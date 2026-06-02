@@ -1,0 +1,12 @@
+<div class="flex flex-col h-full w-full border-gray-300 border rounded-xl overflow-hidden">
+    <img class="aspect-square w-full object-cover" [src]="image" (error)="onImgError($event)" alt="" />
+    <div class="flex flex-col h-full p-4 gap-2">
+        <div class="flex flex-col">
+            <div class="text-primary text-lg font-bold">{{car.modelo}}</div>
+            <div class="text-xs text-gray-400">
+                {{brand}} | {{car.year}}
+            </div>
+        </div>
+        <div class="font-semibold md:mt-auto">&#8353;{{car.precio}}</div>
+    </div>
+</div>

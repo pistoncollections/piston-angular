@@ -1,0 +1,70 @@
+<header class="sticky top-0 z-50 bg-white backdrop-blur-md">
+  <nav class="mx-auto flex max-w-360 items-center justify-between px-4 py-4 md:px-10 md:py-6 lg:px-20">
+    <!-- Logo -->
+    <a href="/" class="flex" aria-label="Ir a la página principal">
+      <img class="w-40 lg:w-50" src="imgs/logo.png" />
+    </a>
+    <!-- Desktop Menu -->
+    <ul class="hidden items-center gap-8 lg:flex">
+      <li>
+        <a href="/" class="text-primary font-semibold p-2 hover:text-tertiary hover:underline">
+          Hot Wheels
+        </a>
+      </li>
+      <li>
+        <a href="#about" class="text-primary font-semibold p-2 hover:text-tertiary hover:underline">
+          Matchbox
+        </a>
+      </li>
+      <li>
+        <a href="#services" class="text-primary font-semibold p-2 hover:text-tertiary hover:underline">
+          Pop Race
+        </a>
+      </li>
+      <li>
+        <a href="#contact" class="text-primary font-semibold p-2 hover:text-tertiary hover:underline">
+          Mini GT
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Button -->
+    <button type="button" class="flex lg:hidden" (click)="toggleMenu()" aria-label="Toggle menu">
+      <svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        @if (!mobileMenuOpen()) {
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        } @else {
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        }
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  @if (mobileMenuOpen()) {
+  <div class="absolute w-full border-t border-white/10 bg-white lg:hidden">
+    <ul class="flex flex-col p-4 gap-4">
+      <li>
+        <a href="/" class="text-primary rounded-lg px-4 py-3 hover:underline">
+          Hot Wheels
+        </a>
+      </li>
+      <li>
+        <a href="#about" class="text-primary rounded-lg px-4 py-3 hover:underline">
+          Matchbox
+        </a>
+      </li>
+      <li>
+        <a href="#services" class="text-primary rounded-lg px-4 py-3 hover:underline">
+          Pop Race
+        </a>
+      </li>
+      <li>
+        <a href="#contact" class="text-primary rounded-lg px-4 py-3 hover:underline">
+          Mini GT
+        </a>
+      </li>
+    </ul>
+  </div>
+  }
+</header>

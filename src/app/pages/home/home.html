@@ -1,0 +1,6 @@
+<div class="flex flex-col w-screen">
+    <app-hero title="Piston Collections"></app-hero>
+    @if (cars().length > 0) {
+        <app-cars-grid heading="Nuevos Ingresos" [carsList]="cars()"></app-cars-grid>
+    }
+</div>
