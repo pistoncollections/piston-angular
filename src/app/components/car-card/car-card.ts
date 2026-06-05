@@ -36,6 +36,6 @@ export class CarCard {
   }
 
   get goToLink() {
-    return `modelo/${this.car.id}`;
+    return `#/modelo/${this.car.id}`;
   }
 }

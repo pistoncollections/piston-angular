@@ -27,7 +27,7 @@ export class CarComponent {
   }
 
   get brandUrl() {
-    return this.car.marca.toLowerCase().replaceAll(' ', '-');
+    return "#/" + this.car.marca.toLowerCase().replaceAll(' ', '-');
   }
 
   get orderLink() {
