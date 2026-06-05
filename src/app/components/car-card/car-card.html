@@ -1,12 +1,27 @@
-<div class="flex flex-col h-full w-full border-gray-300 border rounded-xl overflow-hidden">
+<div
+    class="relative flex flex-col h-full w-full bg-white border-gray-300 border rounded-xl overflow-hidden transition-transform transition-shadow duration-300 hover:scale-110 hover:shadow-xl hover:z-10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-tertiary">
     <img class="aspect-square w-full object-cover" [src]="image" (error)="onImgError($event)" alt="" />
     <div class="flex flex-col h-full p-4 gap-2">
         <div class="flex flex-col">
             <div class="text-primary text-lg font-bold">{{car.modelo}}</div>
+            @if (car.cantidad == 0) {
+            <div class="absolute font-semibold top-1 right-1 bg-tertiary text-white px-2 py-1 rounded-md">
+                Agotado
+            </div>
+            }
             <div class="text-xs text-gray-400">
                 {{brand}} | {{car.year}}
             </div>
         </div>
-        <div class="font-semibold md:mt-auto">&#8353;{{car.precio}}</div>
+        <div class="flex w-full justify-between">
+            <div class="font-semibold md:mt-auto">&#8353;{{car.precio}}</div>
+            <a [href]="goToLink" class="after:absolute after:inset-0 after:content-[''] focus:outline-none"
+                aria-label="Go to car">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                    fill="#023A84">
+                    <path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z" />
+                </svg>
+            </a>
+        </div>
     </div>
 </div>

@@ -6,4 +6,5 @@ export interface Car {
     year: number;
     cantidad: number;
     precio: number;
+    detalle?: string;
 }

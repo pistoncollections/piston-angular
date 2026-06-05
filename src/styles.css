@@ -32,6 +32,14 @@
   }
 }
 
-@layer components {}
+@layer components {
+  .order-cta {
+    @apply block w-full max-w-100 mx-auto md:mx-0 text-center font-semibold bg-primary text-white text-lg rounded-md px-12 py-3 md:w-fit focus-visible:outline-2 focus-visible:outline-offset-2 hover:bg-tertiary;
+  }
+
+  .order-cta-disabled {
+    @apply block w-full max-w-100 mx-auto md:mx-0 text-center font-semibold bg-gray-400 text-white text-lg rounded-md px-12 py-3 md:w-fit;
+  }
+}
 
 @layer utilities {}

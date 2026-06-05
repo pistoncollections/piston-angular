@@ -1,0 +1,7 @@
+<div class="flex flex-1 w-full h-full bg-white">
+    @if (carExist()) {
+        <app-car [car]="selectedCar()!"></app-car>
+    } @else if (pageLoaded()){
+        <app-not-found></app-not-found>
+    }
+</div>

@@ -1,16 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { GoogleSheetService } from '../../services/GoogleSheetService/GoogleSheetService';
 import { Hero } from '../../components/hero/hero';
 import { CarsGrid } from '../../components/cars-grid/cars-grid';
 import { Car } from '../../interfaces/interfaces';
 
 @Component({
-  selector: 'app-home',
+  selector: 'app-home-page',
   imports: [Hero, CarsGrid],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class HomePage {
+export class HomePage implements OnInit {
   public newCars: any[] = [];
   cars = signal<Car[]>([]);
 

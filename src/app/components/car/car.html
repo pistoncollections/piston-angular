@@ -1,0 +1,31 @@
+<div
+    class="flex flex-col md:flex-row mx-auto max-w-360 w-full px-4 py-8 gap-4 md:px-10 md:py-12 md:gap-6 lg:px-20 lg:py-18 md:gap-10 lg:gap-20">
+    <div class="w-full md:w-1/2">
+        <img class="aspect-square object-cover w-full h-full rounded-xl" [src]="image" (error)="onImgError($event)"
+            alt="" />
+    </div>
+    <div class="w-full md:w-1/2 flex flex-col">
+        <a [href]="brandUrl"
+            class="w-fit text-xl rounded-md mb-2 md:mb-5 focus-visible:outline-2 focus-visible:outline-offset-2 hover:underline">{{brand}}</a>
+        <h1 class="text-primary text-5xl mb-4 md:mb-8">{{car.modelo}}</h1>
+        <div class="text-4xl mb-6 md:mb-10">&#8353;{{car.precio}}</div>
+        @if (car.cantidad > 0) {
+        <a class="order-cta mb-8" target="_blank" [href]="orderLink">
+            Ordenar
+        </a>
+        } @else {
+        <div class="order-cta-disabled mb-8">
+            Agotado
+        </div>
+        }
+        <div class="flex flex-col text-md gap-2 border-t-primary border-t border-t-2 border-dashed pt-6 md:pt-8">
+            <div>Año: {{car.year}}</div>
+            @if (car.cantidad > 0) {
+            <div>{{(availability)}}</div>
+            }
+            @if (car.detalle) {
+            <div>{{car.detalle}}</div>
+            }
+        </div>
+    </div>
+</div>

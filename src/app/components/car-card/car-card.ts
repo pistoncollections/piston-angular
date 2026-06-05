@@ -34,4 +34,8 @@ export class CarCard {
     }
     return brandLabel;
   }
+
+  get goToLink() {
+    return `modelo/${this.car.id}`;
+  }
 }

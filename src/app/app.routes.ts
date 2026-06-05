@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { HomePage } from './pages/home/home';
+import { CarPage } from './pages/car/car';
 
 export const routes: Routes = [
-    { path: '', redirectTo: '/home', pathMatch: 'full' },
-    { path: 'home', component: HomePage }
+    { path: 'modelo/:id', component: CarPage },
+    { path: '**', component: HomePage, title: 'Piston Collections', }
 ];
